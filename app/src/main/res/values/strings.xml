@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Eight Role-Play</string>
+    <string name="welcome">Welcome to Eight RP</string>
+    <string name="lang_es">Español</string>
+    <string name="lang_en">English</string>
+    <string name="lang_hi">हिन्दी</string>
+    <string name="lang_ru">Русский</string>
+    <string name="hint_name">First_Last (format: Name_Surname)</string>
+    <string name="select_folder">Select installation folder</string>
+    <string name="start_playing">Create player and continue</string>
+    <string name="err_name_format">Name must use format: First_Last</string>
+    <string name="err_select_folder">Please select an installation folder first</string>
+    <string name="install_now">Install now</string>
+    <string name="check_updates">Check updates</string>
+    <string name="join_server">Join server</string>
+    <string name="player_label">Player: %1$s</string>
+    <string name="server_label">Server: %1$s:%2$d</string>
+</resources>
+

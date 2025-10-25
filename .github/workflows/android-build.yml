@@ -1,0 +1,33 @@
+name: Android Build (assembleDebug)
+
+on:
+  push:
+    branches: [ main, master, feature/eigh-launcher ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Install Android SDK tools
+        run: |
+          sudo apt-get update && sudo apt-get install -y unzip wget
+          mkdir -p "$HOME/Android/cmdline-tools"
+          curl -sS https://dl.google.com/android/repository/commandlinetools-linux-9477386_latest.zip -o /tmp/cmd.zip
+          unzip -q /tmp/cmd.zip -d "$HOME/Android/cmdline-tools"
+          export PATH="$HOME/Android/cmdline-tools/cmdline-tools/bin:$PATH"
+          yes | sdkmanager --licenses || true
+      - name: Build debug APK
+        run: ./gradlew assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: EightRP-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+

@@ -1,0 +1,12 @@
+# Android / Gradle ignores
+.gradle
+/local.properties
+/.idea
+/captures
+.externalNativeBuild
+/build
+**/build
+.gradle
+*.iml
+local.properties
+
